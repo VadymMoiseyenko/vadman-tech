@@ -1,23 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Link, Route, Routes } from 'react-router'
-import DataInternals from './system-design/DataInternals'
+import { SystemDesign, DataInternals } from '@vadman-tech/system-design'
 import './style.css'
-
-function SystemDesign() {
-  return (
-    <main>
-      <h1>System Design</h1>
-      <Link className="entry" to="/system-design/data-internals">
-        <span className="label">01</span>
-        <div>
-          <h2>Data Internals</h2>
-          <p>Як знайти ключ у SSTable за допомогою розрідженого індексу?</p>
-        </div>
-        <span aria-hidden="true">→</span>
-      </Link>
-    </main>
-  )
-}
 
 createRoot(document.getElementById('root')!).render(
   <HashRouter>

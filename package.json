@@ -3,8 +3,8 @@
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "dev": "pnpm --filter flaps dev",
-    "build": "pnpm --filter flaps build",
-    "preview": "pnpm --filter flaps preview"
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "preview": "pnpm --filter web preview"
   }
 }

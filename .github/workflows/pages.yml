@@ -29,6 +29,6 @@ jobs:
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/flaps/dist
+          path: apps/web/dist
       - id: deploy
         uses: actions/deploy-pages@v4
