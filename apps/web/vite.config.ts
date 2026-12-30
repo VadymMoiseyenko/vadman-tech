@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   base: '/vadman-tech/',
+  publicDir: '../../labs/system-design/content',
   plugins: [react()],
 })
