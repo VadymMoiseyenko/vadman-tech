@@ -1,4 +1,4 @@
-name: Publish Flaps
+name: Publish GitHub Pages
 on:
   push:
     branches: [main]

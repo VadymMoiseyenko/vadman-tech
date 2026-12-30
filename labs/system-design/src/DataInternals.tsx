@@ -5,7 +5,7 @@ export default function DataInternals() {
     <main>
       <Link className="back" to="/">← System Design</Link>
       <article>
-        <title>Data Internals · Flaps</title>
+        <title>Data Internals · vadman-tech</title>
         <h1>Data Internals</h1>
         <p>Уявімо, що ми шукаємо ключ <code>47</code> у файлі з мільйоном
           записів. Як дізнатися, яку частину файлу варто прочитати?</p>
