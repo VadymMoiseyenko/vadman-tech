@@ -2,6 +2,6 @@
   {
     "slug": "data-internals",
     "title": "Data Internals",
-    "description": "Як знайти ключ у SSTable за допомогою розрідженого індексу?"
+    "description": "Від журналу записів до SSTable. Чому запис швидкий, а пошук дорогий?"
   }
 ]

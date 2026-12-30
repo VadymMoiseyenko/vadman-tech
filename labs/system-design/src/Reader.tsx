@@ -1,3 +1,4 @@
+import { AppendLog } from './AppendLog'
 import { useState } from 'react'
 import Markdown from 'react-markdown'
 import directives from 'remark-directive'
@@ -71,6 +72,7 @@ export function Reader({text, slug, offline = false, files}: Props) {
           const url = resolve(source)
           if (url) return <video controls playsInline preload="metadata" src={url} />
         }
+        if (props.kind === 'simulation' && props.variant === 'append-log') return <AppendLog />
         if (props.kind === 'simulation' && props.variant === 'sstable') {
           return <Blocks key={String(props.initial)} initial={String(props.initial)} indexed={props.indexed !== 'false'} />
         }
