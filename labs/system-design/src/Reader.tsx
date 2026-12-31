@@ -1,5 +1,7 @@
+import { IndexSize, RangeScan } from './IndexLimits'
 import { AppendLog } from './AppendLog'
-import { useState } from 'react'
+import { SSTable } from './SSTable'
+import { MemTable, LatestRead, Compaction } from './LSMTree'
 import Markdown from 'react-markdown'
 import directives from 'remark-directive'
 import gfm from 'remark-gfm'
@@ -11,29 +13,13 @@ function embeds() {
   return (tree: Root) => {
     for (const node of tree.children) {
       if (node.type !== 'leafDirective') continue
-      const {id, src, type, key, indexed} = node.attributes ?? {}
+      const {id, src, type, key, sorted, indexed} = node.attributes ?? {}
       node.data = {
         hName: 'figure',
-        hProperties: {kind: node.name, source: id || src || '', variant: type, initial: key, indexed},
+        hProperties: {kind: node.name, source: id || src || '', variant: type, initial: key, sorted: sorted ?? indexed},
       }
     }
   }
-}
-
-function Blocks({initial, indexed}: {initial: string, indexed: boolean}) {
-  const [key, setKey] = useState(Math.min(69, Math.max(38, Math.round(Number(initial)) || 47)))
-  const starts = [38, 46, 60]
-  const target = starts.filter(n => n <= key).length - 1
-  return <figure>
-    <label>Шукаємо ключ <strong>{key}</strong>
-      <input type="range" min="38" max="69" value={key} onChange={e => setKey(e.target.valueAsNumber)} />
-    </label>
-    <div className="blocks">{starts.map((start, i) =>
-      <span key={start} className={(indexed ? i === target : i <= target) ? 'read' : ''}>
-        {start}–{(starts[i + 1] ?? 70) - 1}
-      </span>)}</div>
-    <figcaption>{indexed ? 'За індексом' : 'Послідовно'} · Блоків до перевірки включно з цільовим — {indexed ? 1 : target + 1}</figcaption>
-  </figure>
 }
 
 type Props = {text: string, slug: string, offline?: boolean, files?: Map<string,string>}
@@ -72,9 +58,17 @@ export function Reader({text, slug, offline = false, files}: Props) {
           const url = resolve(source)
           if (url) return <video controls playsInline preload="metadata" src={url} />
         }
-        if (props.kind === 'simulation' && props.variant === 'append-log') return <AppendLog />
-        if (props.kind === 'simulation' && props.variant === 'sstable') {
-          return <Blocks key={String(props.initial)} initial={String(props.initial)} indexed={props.indexed !== 'false'} />
+        if (props.kind === 'simulation') {
+          switch (props.variant) {
+            case 'append-log': return <AppendLog />
+            case 'hash-index': return <AppendLog indexed />
+            case 'index-size': return <IndexSize />
+            case 'range-scan': return <RangeScan />
+            case 'sstable': return <SSTable initialKey={String(props.initial ?? '47')} sorted={props.sorted !== 'false'} />
+            case 'memtable': return <MemTable />
+            case 'lsm-read': return <LatestRead />
+            case 'compaction': return <Compaction />
+          }
         }
         return <p role="alert">Перевірте тип блоку та його параметри або додайте файл.</p>
       },

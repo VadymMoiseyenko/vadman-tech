@@ -13,15 +13,16 @@ figure.loglab {
 .loglab button:hover {text-decoration:underline}
 .logtop,.disklabel,.filename {display:flex;align-items:center;justify-content:space-between}
 .logtop {padding:14px 5%;border-bottom:1px solid #31444b}
-.logtop button,.disklabel button {color:var(--mint);font-size:14px}
+.logtop button {color:var(--mint);font-size:14px}
 .hardware {display:grid;grid-template-columns:42% 54%;gap:4%;padding:20px 5% 12px;background:radial-gradient(#29404a .7px, transparent .9px) 0 0/12px 12px}
 .machine {display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 .disklabel,.filename,.ram b {font:600 14px ui-monospace,monospace}
 .disklabel {width:100%;height:32px;letter-spacing:.1em}
 .drive {width:100%;max-width:225px;display:block;margin:8px 0 16px}
-.spindle {transform-origin:92px 86px;animation:platter 3s linear infinite}
+.spindle {transform-origin:92px 86px;animation:platter 1.15s linear infinite paused}
 @keyframes platter {to {transform:rotate(360deg)}}
-.still .spindle {animation-play-state:paused}
+.disklabel span {font:500 12px system-ui;letter-spacing:normal;color:#acc3c8}
+.disklabel span.active {color:var(--mint)}
 @media (prefers-reduced-motion: reduce) {.spindle {animation:none}}
 .ram {display:grid;place-content:center;text-align:center;border:1px dashed #6a888f;border-radius:9px;color:#acc3c8;font-size:13px;width:100%;min-height:62px;background:#132a33}
 .ram b {margin-bottom:3px}
@@ -62,4 +63,32 @@ figure.loglab {
   .cost {font-size:13px}
   .actions {grid-template-columns:1fr 1fr}
   .notice {font-size:14px;min-height:3.2em}
+}
+.hardware.indexed {grid-template-columns:29% 26% 41%;gap:2%}
+.indexed .filename {height:38px;box-sizing:border-box}
+.indexed .records small {min-width:2ch;text-align:right}
+.indexed .hit small,.memory .filename,.lookup span {color:var(--mint)}
+.memory {border-color:#397666}
+.memory .filename,.lookup {background:#123a34}
+.memory .records div {justify-content:space-between;padding:0 10%;gap:2%}
+.memory .records small {text-align:center}
+.memory .hit,.indexed .records .hit {border-color:var(--mint)}
+.lookup {width:100%;text-align:center;border-radius:8px;padding:10px 0;font:13px/1.6 ui-monospace,monospace}
+.lookup span {display:block}
+.comparison {padding:4px 5% 16px;font-size:14px;color:#c5d8dc;font-variant-numeric:tabular-nums}
+.comparison > div {display:flex;align-items:center;justify-content:space-between}
+.comparison strong,.comparison > div:last-child {color:var(--mint)}
+.comparison > div + div {display:grid;grid-template-columns:7em 1fr 3ch;gap:8px;margin-top:6px}
+.comparison b {text-align:right}
+.comparison .meter {height:9px;border-radius:4px;overflow:hidden}
+.comparison > div:nth-child(2) .meter div {background:#ffcb78}
+@media(max-width:680px){
+  .hardware.indexed {grid-template-columns:37% 60%;gap:10px 3%}
+  .indexed .machine {grid-column:1/-1;flex-direction:row;gap:8px}
+  .indexed .drive {width:28%;margin:0}
+  .indexed .disklabel {width:auto;flex-direction:column;align-items:flex-start}
+  .lookup {flex:1;font-size:12px}
+  .memory .records div {padding:0 4%}
+  .comparison {font-size:12px}
+  .indexed .filename {font-size:11px}
 }

@@ -1,0 +1,109 @@
+.sstable {
+  --amber: #ffcb78;
+  --line: #395059;
+  --dim: #b6cdd1;
+  font-variant-numeric: tabular-nums;
+}
+.sstable .logtop strong {font-family: ui-monospace, monospace}
+.sst-tools, .sst-keys, .sst-keys label, .sst-modes, .sst-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sst-tools {padding: 18px 5% 0; justify-content: space-between; flex-wrap: wrap}
+.sst-modes {padding: 3px; border: 1px solid var(--line); background: #09191f; border-radius: 10px; gap: 2px}
+.sst-tools button {border-radius: 7px; font-size: 14px; font-weight: 600; padding: 9px 13px}
+.sst-modes button[aria-pressed=true] {color: #10232b; background: var(--mint)}
+.sst-keys label {color: var(--dim); font-size: 14px; white-space: nowrap}
+.sst-keys input:not([type=checkbox]) {
+  width: 8ch;
+  margin: 0;
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 7px;
+  border: 1px solid #6b888e;
+  background: #09191f;
+  color: white;
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+.sst-keys input[aria-invalid=true] {border-color: var(--amber)}
+.sst-keys button {border: 1px solid #47616b; background: #192f39; min-width: 40px; padding: 9px}
+.sst-keys button[aria-pressed=true] {border-color: var(--mint); background: #16493e; color: var(--mint)}
+.sstable :focus-visible {outline: 2px solid var(--amber); outline-offset: 2px}
+.sst-diagram {padding: 0 5% 20px}
+.sst-label {justify-content: space-between; margin: 20px 0 10px; color: #e7f2ef; font-size: 14px; font-weight: 600}
+.sst-label span {font-size: 13px; font-weight: 400; color: var(--dim)}
+.sst-label b {color: var(--mint); font-family: ui-monospace, monospace}
+.sst-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center}
+.sst-index {
+  border: 1px solid #397666;
+  color: var(--mint);
+  background: #123a34;
+  border-radius: 8px;
+  font: 600 16px/38px ui-monospace, monospace;
+}
+.sst-index.selected {background: var(--mint); border-color: var(--mint); color: #10232b}
+.sst-wire {position: relative; width: 0; height: 26px; border-left: 2px dotted #506a72; margin: auto}
+.selected + .sst-wire {border-left: 2px solid var(--mint)}
+.selected + .sst-wire::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: -6px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--mint);
+  border-bottom: 0;
+}
+.sst-block {color: var(--dim); border-radius: 10px; border: 1px solid var(--line); background: #09191f}
+.sst-block strong, .sst-block small {display: block; padding: 7px 0}
+.sst-block strong {background: #203740; border-radius: 9px 9px 0 0; font-size: 14px; margin-bottom: 5px}
+.sst-block small {border-top: 1px solid var(--line); font-size: 12px; margin-top: 5px}
+.sst-read .sst-block {color: white; border-color: var(--mint)}
+.sst-read strong, .sst-read small {background: #16493e; color: var(--mint)}
+.sst-read small {border-radius: 0 0 9px 9px; border-color: #397666}
+.sst-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1.2ch;
+  font: 15px/32px ui-monospace, monospace;
+}
+.sst-row span {text-align: left; width: 6ch}
+.sst-row.found {background: var(--mint); color: #09191f; font-weight: 650; position: relative; z-index: 1}
+.sst-row[data-gap] {position: relative}
+.sst-row[data-gap]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 8%;
+  border-bottom: 2px dashed var(--amber);
+}
+.sst-cost {display: grid; grid-template-columns: 9em 1fr 4ch; align-items: center; gap: 12px; font-size: 14px; color: var(--dim); margin-top: 6px}
+.sst-cost > div {display: flex; gap: 4px}
+.sst-cost div span {flex: 1; background: #243d46; font: 600 12px/21px ui-monospace, monospace; text-align: center; border-radius: 4px}
+.sst-cost div .filled {background: var(--amber); color: #10232b; font-weight: 800}
+.sst-cost:last-child .filled {background: var(--mint)}
+.sst-cost b {color: white; text-align: right; white-space: nowrap}
+.sstable figcaption strong {display: block; margin-bottom: 4px}
+@media (max-width: 715px) {
+  .sst-tools {display: grid; grid-template-columns: 1fr; gap: 14px}
+  .sst-modes button {flex: 1; padding-inline: 0}
+  .sst-keys {justify-content: center}
+  .sst-grid {gap: 6px}
+}
+@media (max-width: 510px) {
+  .sst-diagram, .sst-tools {padding-inline: 3%}
+  .sst-keys, .sst-keys label {gap: 5px}
+  .sst-label, .sst-cost, .sst-modes button {font-size: 13px}
+  .sst-label span, .sst-block small {font-size: 11px}
+  .sst-index {font-size: 14px}
+  .sst-row {font-size: 16px}
+  .sst-row span {display: none}
+  .sst-cost {grid-template-columns: 8em 1fr 4ch; gap: 6px}
+  .sstable figcaption {font-size: 14px}
+}
+@media (max-width: 355px) {
+  .sst-keys button {min-width: 34px; padding-inline: 6px}
+  .sst-label {font-size: 12px}
+}

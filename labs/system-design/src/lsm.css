@@ -1,0 +1,130 @@
+.lsm {
+  --line: #395059;
+  --dim: #b6cdd1;
+  --amber: #ffcb78;
+  font-variant-numeric: tabular-nums;
+}
+.lsm-body {padding: 20px 5%}
+.lsm-progress, .lsm-query, .lsm-keys, .lsm-query label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lsm-progress, .lsm-query {justify-content: space-between; margin-bottom: 16px}
+.lsm-progress b {font-size: 15px}
+.lsm-progress span {color: var(--dim); font-size: 13px; white-space: nowrap}
+.lsm-queue {display: flex; gap: 6px; margin-bottom: 20px}
+.lsm-queue span {
+  flex: 1;
+  text-align: center;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  border-radius: 6px;
+  font: 600 14px/32px ui-monospace, monospace;
+}
+.lsm-queue .done {background: #16493e; border-color: #397666; color: var(--mint)}
+.lsm-queue .next, .lsm-row.current {background: #53422c; color: var(--amber); border-color: var(--amber)}
+.lsm-columns {
+  --space: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+.lsm-columns > div {
+  position: relative;
+  background: #09191f;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+.lsm-columns > div + div::before {
+  content: '→';
+  position: absolute;
+  right: calc(100% + 1px);
+  width: var(--space);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--mint);
+}
+.lsm-columns .active, .lsm-columns .found {border-color: #53ab8c}
+.lsm-file {min-height: 220px; padding-bottom: 4px}
+.lsm-title {background: #203740; padding: 8px 0; border-radius: 9px 9px 0 0; margin-bottom: 6px}
+.lsm-title b, .lsm-path b {font-size: 15px}
+.lsm-title span, .lsm-path span {display: block; color: var(--dim); font-size: 13px}
+.active .lsm-title, .lsm-file .hit, .lsm-columns .found {background: #16493e; color: var(--mint)}
+.lsm-empty {display: grid; place-items: center; min-height: 145px; padding: 0 8px; color: var(--dim); font-size: 14px}
+.lsm-row {
+  display: flex;
+  justify-content: center;
+  gap: 1ch;
+  font: 14px/29px ui-monospace, monospace;
+}
+.lsm-row span {width: 6ch; text-align: left}
+.lsm-row.past {color: #96b0b6}
+.lsm-row.obsolete {color: #ffaaa4; text-decoration: line-through}
+.lsm .actions {margin-top: 12px}
+.lsm .actions button:disabled {opacity: .55; cursor: default; text-decoration: none}
+.lsm .controls strong {display: block; margin-bottom: 4px}
+.lsm .controls [role=status] {min-height: 3em}
+.lsm :focus-visible {outline: 2px solid var(--amber); outline-offset: 2px}
+.lsm-query {flex-wrap: wrap; row-gap: 12px}
+.lsm-query label {font-size: 14px; white-space: nowrap; color: var(--dim)}
+.lsm-query input:not([type=checkbox]), .lsm-query select, .lsm-keys button {
+  height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  background: #09191f;
+  color: white;
+  border: 1px solid #6b888e;
+  border-radius: 7px;
+  font-size: 16px;
+}
+.lsm-query input:not([type=checkbox]) {width: 8ch; text-align: center; padding-inline: 3px; font-family: ui-monospace, monospace}
+.lsm-query input[aria-invalid=true] {border-color: var(--amber)}
+.lsm-keys button {background: #192f39; min-width: 39px; font-size: 14px; font-weight: 600; white-space: nowrap}
+.lsm-keys button[aria-pressed=true] {background: var(--mint); border-color: var(--mint); color: #10232b}
+.lsm-path > div {padding: 12px 0}
+.lsm-path .skipped {background: transparent; border-style: dashed; color: var(--dim)}
+.lsm-path .skipped::before {color: #6b888e; content: '· · ·'; font-size: 13px}
+.lsm-path strong {display: block; font-size: 15px; margin-top: 12px}
+.lsm-merge > div:nth-child(2)::before {content: '+'; color: var(--dim)}
+.lsm-merge .lsm-file {min-height: 300px}
+.lsm-merge .lsm-row span {width: 9ch}
+.lsm-merge .lsm-empty {min-height: 218px}
+@media (max-width: 715px) {
+  .lsm-body {padding: 16px 3%}
+  .lsm-columns {--space: 15px}
+  .lsm-columns > div + div::before {font-size: 13px}
+  .lsm-title b, .lsm-path b, .lsm-path strong, .lsm-empty {font-size: 13px}
+  .lsm-row {font-size: 12px; gap: .6ch}
+  .lsm-query {justify-content: center}
+  .lsm .actions {grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: 6px}
+  .lsm .actions button {font-size: 14px}
+  .lsm .controls, .lsm-progress b {font-size: 14px}
+}
+@media (max-width: 520px) {
+  .lsm-merge {grid-template-columns: 1fr 1fr}
+  .lsm-merge .lsm-file {min-height: 0}
+  .lsm-merge .lsm-file:last-child {grid-column: 1/-1; min-height: 172px}
+  .lsm-merge .lsm-file:last-child::before {
+    content: '↓'; top: calc(-1px - var(--space)); left: 50%;
+    transform: translateX(-50%); line-height: var(--space);
+  }
+  .lsm-merge .lsm-file:last-child .lsm-row {display: inline-flex; width: 50%}
+  .lsm-merge .lsm-empty {min-height: 108px}
+  .lsm-title span, .lsm-path span, .lsm-progress span {font-size: 11px}
+  .lsm-title b, .lsm-path b, .lsm-path strong, .lsm-empty {font-size: 12px}
+  .lsm-columns {--space: 13px}
+  .lsm-keys, .lsm-query label {gap: 4px}
+  .lsm-keys button {min-width: 34px; padding-inline: 5px}
+  .lsm .controls [role=status] {min-height: 4.5em}
+}
+@media (max-width: 380px) {
+  .lsm-title b, .lsm-path b, .lsm-path strong, .lsm-write .lsm-row, .lsm-empty {font-size: 11px}
+  .lsm-keys button {min-width: 30px; padding-inline: 3px}
+  .lsm .actions button {font-size: 13px; overflow-wrap: normal}
+  .lsm .merge-actions {grid-template-columns: 1.25fr 1fr 1fr}
+  .lsm-query label {font-size: 13px}
+  .lsm-progress b {font-size: 12px}
+}

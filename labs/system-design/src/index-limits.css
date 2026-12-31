@@ -1,0 +1,33 @@
+.limits {font-variant-numeric:tabular-nums}
+.limits .logtop span {color:#b6cfd1;font-size:13px}
+.experiment {padding:20px 5%}
+.key-counts,.key-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.key-counts button,.key-grid div {border:1px solid #415962;background:#192f39;border-radius:8px;text-align:center;padding:9px 0;font-size:14px}
+.key-counts button[aria-pressed=true] {color:#10232b;background:var(--mint);font-weight:650}
+.memory-total,.capacity-labels,.scan-count {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.memory-total {margin:20px 0 8px}
+.memory-total b {font-size:24px}
+.capacity-track {height:34px;background:repeating-linear-gradient(120deg,#ffbf74 0 6px,#e6a054 6px 9px);border-radius:6px;overflow:hidden}
+.capacity-track div {height:100%;background:#34505a}
+.capacity-track div div {background:var(--mint)}
+.capacity-labels {font-size:14px;margin-top:8px;color:var(--mint)}
+.capacity-labels span+span {color:#ffbf74;text-align:right}
+.scan-count {font-size:14px;color:#c6d9db}
+.key-grid {grid-template-columns:repeat(9,1fr);margin:12px 0 22px}
+.key-grid div {display:flex;flex-direction:column;align-items:center;font:600 17px/1.3 ui-monospace,monospace}
+.key-grid small {font-size:14px}
+.key-grid .included,.range-results b {background:#16493e;color:var(--mint);border-color:#408870}
+.key-grid .excluded {background:#0b1c22;color:#9eb4bb}
+.key-grid [aria-current=true] {outline:2px solid #ffbf74;outline-offset:1px}
+.range-results {display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;min-height:32px;font-size:14px;color:#acc3c8}
+.range-results b {padding:5px 10px;border-radius:6px}
+.limits button:disabled {opacity:.55;cursor:default}
+@media(max-width:620px){
+  .key-counts,.key-grid {grid-template-columns:repeat(3,1fr)}
+  .key-grid div {flex-direction:row;justify-content:center;gap:6px}
+  .capacity-labels,.limits .logtop span {font-size:12px}
+  .limits .logtop {gap:8px}
+  .limits .logtop span {text-align:right}
+  .memory-total b {font-size:20px}
+  .range-results {min-height:70px;align-content:center}
+}

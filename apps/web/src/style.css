@@ -34,12 +34,13 @@ video { max-height: 75vh; }
 .scroll, pre { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .6em; border-bottom: 1px solid #cdd9cf; }
+@media (max-width: 600px) {
+  article table { font-size: 15px; line-height: 1.45; overflow-wrap: normal; }
+  article th, article td { padding: .6em .35em; }
+}
 pre, figure, blockquote { margin: 1.4em 0; padding: 1em; background: #eaf1ea; border-radius: 10px; }
 pre code { background: transparent; padding: 0; }
 textarea, input:not([type=checkbox]) { box-sizing: border-box; display: block; width: 100%; margin: 12px 0; font-size: 16px; accent-color: #156345; }
 textarea { padding: 14px; border: 1px solid #98ae9f; border-radius: 8px; resize: vertical; }
 summary, button { cursor: pointer; color: #156345; }
 summary, figcaption, label { font-size: 16px; }
-.blocks { display: flex; gap: 8px; margin: 16px 0; }
-.blocks span { flex: 1; text-align: center; padding: .6em 0; background: #fff; border-radius: 6px; }
-.blocks .read { background: #156345; color: white; }
